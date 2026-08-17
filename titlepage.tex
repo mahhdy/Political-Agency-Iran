@@ -1,0 +1,181 @@
+% ============================================================
+% titlepage.tex — صفحه عنوان کتاب
+% میان جبر و اختیار
+% ============================================================
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  % --- پس‌زمینه ---
+  \fill[PageBg] (current page.south west) rectangle (current page.north east);
+
+  % --- نوار بالایی مسی‌رنگ ---
+  \fill[CopperAccent]
+    ([yshift=-5mm]current page.north west) rectangle
+    ([yshift=-8mm]current page.north east);
+
+  % --- کادر اصلی نیمه‌بالا ---
+  \fill[TealDeep]
+    ([yshift=-15mm]current page.north west) rectangle
+    ([yshift=-95mm]current page.north east);
+
+  % ------------------------------------------------------------
+  % الگوی تزئینیِ محوریِ جلد: شبکه‌ی هندسیِ صلب (نمادِ «ساختار»)
+  % که در نیمه‌ی راه، به قوس‌های روان و آزاد (نمادِ «عاملیت») تجزیه
+  % می‌شود. عنوانِ کتاب دقیقاً بر خطِ گذارِ این دو ناحیه می‌نشیند.
+  % ------------------------------------------------------------
+
+  % ناحیه‌ی بالا: شبکه‌ی صلب (ساختار)
+  \begin{scope}
+    \clip ([yshift=-15mm]current page.north west) rectangle ([yshift=-45mm]current page.north east);
+    \foreach \i in {0,1,...,15} {
+      \draw[white, opacity=0.10, line width=0.4pt]
+        ([xshift=\i*12mm, yshift=-15mm]current page.north west) --
+        ([xshift=\i*12mm, yshift=-45mm]current page.north west);
+    }
+    \foreach \i in {0,1,...,3} {
+      \draw[white, opacity=0.10, line width=0.4pt]
+        ([yshift=-15mm-\i*10mm]current page.north west) --
+        ([yshift=-15mm-\i*10mm]current page.north east);
+    }
+  \end{scope}
+
+  % ناحیه‌ی پایین: قوس‌های روان (عاملیت)
+  \begin{scope}
+    \clip ([yshift=-45mm]current page.north west) rectangle ([yshift=-95mm]current page.north east);
+    \draw[CopperAccent, opacity=0.55, line width=0.7pt]
+      ([xshift=6mm, yshift=-45mm]current page.north west) to[out=-80, in=140]
+      ([xshift=30mm, yshift=-95mm]current page.north west);
+    \draw[CopperAccent, opacity=0.40, line width=0.6pt]
+      ([xshift=28mm, yshift=-45mm]current page.north west) to[out=-70, in=160]
+      ([xshift=60mm, yshift=-90mm]current page.north west);
+    \draw[white, opacity=0.14, line width=0.5pt]
+      ([xshift=48mm, yshift=-45mm]current page.north west) to[out=-100, in=60]
+      ([xshift=20mm, yshift=-88mm]current page.north west);
+    \draw[CopperAccent, opacity=0.45, line width=0.7pt]
+      ([xshift=72mm, yshift=-45mm]current page.north west) to[out=-85, in=150]
+      ([xshift=100mm, yshift=-93mm]current page.north west);
+    \draw[white, opacity=0.12, line width=0.5pt]
+      ([xshift=92mm, yshift=-45mm]current page.north west) to[out=-95, in=40]
+      ([xshift=65mm, yshift=-85mm]current page.north west);
+    \draw[CopperAccent, opacity=0.50, line width=0.7pt]
+      ([xshift=116mm, yshift=-45mm]current page.north west) to[out=-75, in=170]
+      ([xshift=145mm, yshift=-92mm]current page.north west);
+    \draw[CopperAccent, opacity=0.35, line width=0.6pt]
+      ([xshift=138mm, yshift=-45mm]current page.north west) to[out=-100, in=30]
+      ([xshift=110mm, yshift=-87mm]current page.north west);
+    \draw[white, opacity=0.14, line width=0.5pt]
+      ([xshift=160mm, yshift=-45mm]current page.north west) to[out=-90, in=170]
+      ([xshift=170mm, yshift=-95mm]current page.north west);
+  \end{scope}
+
+  % خطوطِ گذار: از دلِ شبکه‌ی صلب آغاز می‌شوند و در نیمه‌ی راه به قوس بدل می‌شوند
+  \begin{scope}
+    \clip ([yshift=-15mm]current page.north west) rectangle ([yshift=-95mm]current page.north east);
+    \foreach \i in {3,7,11} {
+      \draw[white, opacity=0.16, line width=0.5pt]
+        ([xshift=\i*12mm, yshift=-15mm]current page.north west) --
+        ([xshift=\i*12mm, yshift=-45mm]current page.north west)
+        to[out=-90, in=130]
+        ([xshift=\i*12mm+18mm, yshift=-78mm]current page.north west);
+    }
+  \end{scope}
+
+  % --- عنوان اصلی (دقیقاً بر خطِ گذارِ شبکه به قوس) ---
+  \node[anchor=center, text=white, text width=140mm, align=center]
+    at ([yshift=-40mm]current page.north) {
+      {\fontsize{26}{32}\selectfont\bfseries\rl{میانِ جبر و اختیار}}
+    };
+
+  % --- زیرعنوان ---
+  \node[anchor=center, text=CopperAccent, text width=130mm, align=center]
+    at ([yshift=-68mm]current page.north) {
+      {\fontsize{12}{17}\selectfont\rl{%
+        عاملیت، ساختار، و مشارکتِ سیاسی در ایرانِ معاصر؛ از مشروطه تا امروز%
+      }}
+    };
+
+  % --- خط مسی‌رنگ جداکننده ---
+  \draw[CopperAccent, line width=2pt]
+    ([xshift=30mm, yshift=-85mm]current page.north west) --
+    ([xshift=-30mm, yshift=-85mm]current page.north east);
+
+  % --- نوار مسی‌رنگ پایین بخش تیره ---
+  \fill[CopperAccent]
+    ([yshift=-95mm]current page.north west) rectangle
+    ([yshift=-98mm]current page.north east);
+
+  % --- بخش میانی: توضیحات ---
+  \node[anchor=center, text=TealDeep, text width=120mm, align=center]
+    at ([yshift=-120mm]current page.north) {
+      {\fontsize{10}{14}\selectfont\rl{%
+        بررسیِ دیالکتیکِ ساختار و عاملیت در سیاستِ ایرانِ معاصر\\[4pt]
+        با تکیه بر نظریه‌ی نقاطِ عطفِ بحرانی و رهیافتِ قابلیتِ انسانی\\[4pt]
+        از انقلابِ مشروطه تا جنبشِ «زن، زندگی، آزادی»%
+      }}
+    };
+
+  % --- عناصر تزئینی میانی ---
+  \node[CopperAccent, font=\fontsize{14}{14}\selectfont]
+    at ([yshift=-145mm]current page.north) {$\diamond\quad\diamond\quad\diamond$};
+
+  % --- نام نویسنده/پژوهشگر ---
+  \node[anchor=center, text=SlateGray, text width=120mm, align=center]
+    at ([yshift=-165mm]current page.north) {
+      {\fontsize{11}{15}\selectfont\rl{%
+        پژوهش و تدوین%
+      }}\\[6pt]
+      {\fontsize{13}{17}\selectfont\bfseries\color{TealDeep}\rl{%
+        مهدی سالم%
+      }}
+    };
+
+  % --- نوار پایینی ---
+  \fill[TealDeep]
+    (current page.south west) rectangle
+    ([yshift=18mm]current page.south east);
+
+  % --- خط مسی‌رنگ بالای نوار پایین ---
+  \fill[CopperAccent]
+    ([yshift=18mm]current page.south west) rectangle
+    ([yshift=21mm]current page.south east);
+
+  % --- تاریخ انتشار ---
+  \node[anchor=center, text=white]
+    at ([yshift=9mm]current page.south) {
+      {\fontsize{10}{12}\selectfont\rl{تابستان ۱۴۰۵}}
+    };
+
+\end{tikzpicture}
+\end{titlepage}
+
+% --- صفحه حقوقی ---
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\large\bfseries\color{TealDeep} \rl{میانِ جبر و اختیار}}\\[10pt]
+  {\color{SlateGray}\rl{عاملیت، ساختار، و مشارکتِ سیاسی در ایرانِ معاصر؛ از مشروطه تا امروز}}\\[30pt]
+  {\small\color{SlateGray}
+    \rl{حروف‌چینی با \lr{\XePersian} و \lr{\LaTeX}}\\[5pt]
+    \rl{فونت متن: پارسی متن}\\[5pt]
+    \rl{قطع: وزیری}\\[20pt]
+    \rl{تابستان ۱۴۰۵ هجری شمسی}\\[20pt]
+    \rl{پژوهش و تدوین: مهدی سالم}\\[5pt]
+    \rl{ریچموند هیل، انتاریو، کانادا}\\[20pt]
+    \rl{جلدِ مستقل و مکملِ کتابِ «نهاد انتخابات در جمهوری اسلامی ایران»}
+  }
+\end{center}
+\vspace*{\fill}
+\newpage
+
+% --- صفحه تقدیم ---
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\large\itshape\color{TealDeep}
+    \rl{تقدیم به همه‌ی کنشگرانِ گمنامِ این سرزمین،}\\[8pt]
+    \rl{آنان که در تنگنای جبرِ ساختار،}\\[8pt]
+    \rl{باز هم دستِ اختیار را رها نکردند.}
+  }
+\end{center}
+\vspace*{\fill}
+\newpage
